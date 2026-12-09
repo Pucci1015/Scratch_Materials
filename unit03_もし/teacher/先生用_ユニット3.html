@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット3 もし</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット3 もし　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit02_くりかえし・音/teacher/先生用_ユニット2.html">◀ 先生用 ユニット2 くりかえし・音</a><a class="next" href="../../unit04_メッセージ/teacher/先生用_ユニット4.html">先生用 ユニット4 メッセージ ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット3 もし　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>3-1　ネコとネズミの追いかけっこ</h2><div class="sp"><h3>スプライト：ネズミ（Mouse1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+(マウスのポインター v) へ行く
+end</pre></div></div><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (0) にする
+回転方法を [左右のみ v] にする
+ずっと
+(マウスのポインター v) へ向ける
+(4) 歩動かす
+もし &lt;(Mouse1 v) に触れた&gt; なら
+[つかまえた！] と (1) 秒言う
+end
+end</pre></div></div></section><section class="tw"><h2>3-2　ラジコンカー</h2><div class="sp"><h3>スプライト：車（Convertible 2）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (0) にする
+回転方法を [左右のみ v] にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+(90 v) 度に向ける
+x座標を (5) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+(-90 v) 度に向ける
+x座標を (-5) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (5) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-5) ずつ変える
+end
+end</pre></div></div></section><section class="tw"><h2>3-3　迷路①</h2><div class="sp"><h3>スプライト：ボール（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-200) 、y座標を (-120) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (3) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-3) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (3) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-3) ずつ変える
+end
+もし &lt;[#2f5bd3] 色に触れた&gt; なら
+x座標を (-200) 、y座標を (-120) にする
+end
+end</pre></div></div></section><section class="tw"><h2>3-4　迷路②</h2><div class="sp"><h3>スプライト：ボール（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-200) 、y座標を (-120) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (3) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-3) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (3) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-3) ずつ変える
+end
+もし &lt;[#2f5bd3] 色に触れた&gt; なら
+x座標を (-200) 、y座標を (-120) にする
+end
+もし &lt;[#3cb371] 色に触れた&gt; なら
+[ゴール！] と (2) 秒言う
+[すべてを止める v]
+end
+もし &lt;(Crab v) に触れた&gt; なら
+x座標を (-200) 、y座標を (-120) にする
+end
+end</pre></div></div><div class="sp"><h3>スプライト：じゃまキャラ（Crab）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+大きさを (50) %にする
+x座標を (-100) 、y座標を (-7) にする
+ずっと
+(2) 秒でx座標を (100) に、y座標を (-7) に変える
+(2) 秒でx座標を (-100) に、y座標を (-7) に変える
+end</pre></div></div></section><section class="tw"><h2>3-5　光るボタン</h2><div class="sp"><h3>スプライト：ボタン（Button2）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;(マウスのポインター v) に触れた&gt; なら
+[明るさ v] の効果を (40) にする
+大きさを (120) %にする
+でなければ
+[明るさ v] の効果を (0) にする
+大きさを (100) %にする
+end
+end</pre></div></div></section><section class="tw"><h2>3-6　昼と夜</h2><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+背景を (Blue Sky v) にする</pre><pre class="blocks">ステージが押されたとき
+次の背景にする</pre></div></div><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">背景が [Night City v] になったとき
+[Zzz…] と (2) 秒考える</pre><pre class="blocks">背景が [Blue Sky v] になったとき
+[おはよう！] と (2) 秒言う</pre><pre class="blocks">このスプライトが押されたとき
+もし &lt;(背景の [番号 v]) = [2]&gt; なら
+[ねむいよ…] と (2) 秒言う
+でなければ
+[あそぼう！] と (2) 秒言う
+end</pre></div></div></section><section class="tw"><h2>3-7　宇宙船操縦</h2><div class="sp"><h3>スプライト：宇宙船（Rocketship）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+大きさを (60) %にする
+x座標を (0) 、y座標を (-100) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (5) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-5) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (5) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-5) ずつ変える
+end
+もし &lt;(x座標) &gt; [200]&gt; なら
+x座標を (200) にする
+end
+もし &lt;(x座標) &lt; [-200]&gt; なら
+x座標を (-200) にする
+end
+もし &lt;(y座標) &gt; [130]&gt; なら
+y座標を (130) にする
+end
+もし &lt;(y座標) &lt; [-130]&gt; なら
+y座標を (-130) にする
+end
+end</pre></div></div></section><section class="tw"><h2>3-8　まとめ：おにごっこゲーム</h2><div class="sp"><h3>スプライト：自分のキャラ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-180) 、y座標を (-120) にする
+回転方法を [左右のみ v] にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+(90 v) 度に向ける
+x座標を (4) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+(-90 v) 度に向ける
+x座標を (-4) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (4) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-4) ずつ変える
+end
+もし &lt;(Ghost v) に触れた&gt; なら
+[つかまった！] と (1) 秒言う
+x座標を (-180) 、y座標を (-120) にする
+end
+end</pre></div></div><div class="sp"><h3>スプライト：鬼（Ghost）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (160) 、y座標を (90) にする
+回転方法を [左右のみ v] にする
+ずっと
+(スプライト1 v) へ向ける
+(2) 歩動かす
+end</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit02_くりかえし・音/teacher/先生用_ユニット2.html">◀ 先生用 ユニット2 くりかえし・音</a><a class="next" href="../../unit04_メッセージ/teacher/先生用_ユニット4.html">先生用 ユニット4 メッセージ ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

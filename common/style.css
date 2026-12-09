@@ -1,0 +1,59 @@
+/* 生徒用・先生用テキスト共通のスタイル */
+@font-face{font-family:'BIZ UDPGothic L';src:url(fonts/biz-udpgothic-japanese-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'BIZ UDPGothic L';src:url(fonts/biz-udpgothic-japanese-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'BIZ UDPGothic L';src:url(fonts/biz-udpgothic-latin-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF}
+@font-face{font-family:'BIZ UDPGothic L';src:url(fonts/biz-udpgothic-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF}
+@page{size:A4;margin:11mm 12mm}
+*{box-sizing:border-box}
+body{font-family:'BIZ UDPGothic L','BIZ UDPGothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif;font-size:15.5px;line-height:2.05;color:#222;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:186mm;margin:0 auto}
+@media screen{body{background:#eee}.page{background:#fff;padding:12mm;margin:10px auto;box-shadow:0 1px 4px #0003}}
+rt{font-size:.5em;font-weight:400;color:inherit}
+.top{display:flex;align-items:center;gap:12px;border-bottom:3px solid #4C97FF;padding-bottom:4px;margin-bottom:8px}
+.num{background:#4C97FF;color:#fff;font-weight:700;font-size:22px;border-radius:10px;padding:2px 12px;line-height:1.5}
+.top h1{font-size:26px;margin:0;flex:1;line-height:1.7}
+.name{font-size:14px;white-space:nowrap}.name span{display:inline-block;width:42mm;border-bottom:1.5px solid #555}
+.make{display:flex;gap:14px;align-items:flex-start;border:2px solid #ffbf00;border-radius:12px;padding:10px;background:#fffbea;break-inside:avoid}
+.make img{width:78mm;border:1px solid #ccc;border-radius:6px;flex:none}
+.make h2{font-size:17px;margin:0;color:#b26a00}.make h3{font-size:14px;margin:6px 0 0;color:#b26a00}
+.make p{margin:0}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.words span{border:2px solid #9966ff;border-radius:8px;padding:0 10px;font-size:19px;font-weight:700;background:#fff;line-height:1.9}
+.step{border:2px solid #c9d3e6;border-radius:12px;margin-top:10px;padding:6px 12px 8px;break-inside:avoid}
+.sh{display:flex;align-items:center;gap:10px;border-bottom:1.5px dashed #c9d3e6;margin:0 -4px 4px;padding-bottom:2px}
+.badge{background:#4C97FF;color:#fff;border-radius:999px;padding:0 12px;font-weight:700;font-size:14px;line-height:1.9;white-space:nowrap}
+.badge.intro{background:#888}.badge.b2{background:#2e9e6b}.badge.b3{background:#e07b00}
+.stitle{font-weight:700;font-size:18px;flex:1}
+.done{font-size:13px;white-space:nowrap;color:#555}.done b{display:inline-block;width:20px;height:20px;border:2px solid #555;border-radius:4px;vertical-align:middle;margin-left:4px}
+.step p{margin:0}
+.blk{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-start;margin:6px 0 2px 6px}
+.blk svg{display:block}.blk>*{max-width:100%;min-width:0}
+.read{font-size:12.5px;color:#555;line-height:2.1;margin-left:6px}.read span{display:inline-block;margin-right:12px}
+.chips{font-size:13px;margin:2px 0}.chip rt{color:inherit}.kbd{display:inline-block;font-family:'Hiragino Sans','IPAGothic',sans-serif;border:1.5px solid #666;border-radius:5px;padding:0 5px;margin:0 2px;line-height:1.4;font-size:1.05em;background:#f6f6f6}.chip{display:inline-block;border-radius:10px;color:#fff;padding:3px 10px 1px;margin-right:6px;font-weight:700;line-height:1.5;vertical-align:middle}
+.check{margin-top:6px;background:#eaf7ec;border-radius:8px;padding:6px 10px;font-weight:700;display:flex;align-items:center;gap:12px}.sg{display:flex;gap:10px;align-items:flex-start}.sl{flex:1;min-width:0}.sr{flex:none;width:60mm;padding-top:4px}.sr img{width:100%;border:1px solid #bbb;border-radius:4px;display:block}.check .flag{vertical-align:middle;margin-right:4px}
+.check .flag{flex:none}
+.tips{font-size:13.5px;color:#444;margin:4px 0 0;padding-left:1.2em}.tips li{list-style:'💡 '}
+ul.bul{margin:4px 0;padding-left:1.4em;font-size:16.5px;font-weight:700;line-height:2.2}ul.bul li{list-style:'・'}
+.bulbox{display:flex;gap:10px;flex-wrap:wrap}.bulbox ul{flex:1;min-width:70mm;background:#f4f8ff;border-radius:8px;padding:2px 10px 2px 1.6em;margin:4px 0}
+.hint{border:2px dashed #2e9e6b;border-radius:10px;padding:2px 10px 6px;margin-top:6px}.hint .h{font-size:13px;color:#2e9e6b;font-weight:700}
+.want{font-size:18px;font-weight:700;background:#fff4e0;border-radius:8px;padding:4px 12px;margin:4px 0}
+.intro-img{display:flex;gap:12px;align-items:flex-start}.intro-img img{width:96mm;border:1px solid #ccc;border-radius:6px}
+.intro-img ol,.intro-img ul{margin:0;padding-left:0;list-style:none;font-size:14.5px}
+.intro-img.c img{width:70mm}.intro-img ul li,.intro-list li{margin-bottom:2px}
+ul.intro-list{margin:2px 0;padding-left:1.3em;font-size:14.5px}ul.intro-list li{list-style:'・'}
+.intro-img.c ul li{padding-left:1em;text-indent:-1em}.intro-img.c ul li::before{content:'・'}
+.back{break-before:page}
+.back .top{border-color:#e07b00}.back .num{background:#e07b00}
+.arrange{border:2px solid #cf63cf;border-radius:12px;padding:6px 12px;margin-top:10px;background:#fdf2fd;break-inside:avoid}
+.arrange h2{margin:0;font-size:17px;color:#a43ea4}
+.arrange ul{margin:0;padding-left:1.4em}
+.foot{font-size:11px;color:#999;text-align:right;margin-top:8px}
+.nav{display:flex;justify-content:space-between;gap:10px;max-width:186mm;margin:10px auto;font-size:15px;line-height:1.6}
+.nav a{background:#4C97FF;color:#fff;text-decoration:none;border-radius:999px;padding:6px 16px;font-weight:700}
+.nav a:hover{background:#3373cc}
+@media print{.nav{display:none}}
+
+.tw{margin-top:0;margin-bottom:14px;border-top:3px solid #4C97FF;padding-top:4px}
+.tw h2{font-size:20px;margin:0;break-after:avoid}.meta{font-size:14px;color:#444;line-height:1.7}
+.sp{margin:6px 0 0 4px}.sp h3{font-size:14.5px;margin:0;color:#4C97FF;break-after:avoid}.sp .blk>*{break-inside:avoid}
+body.t{line-height:1.6;font-size:14px}body.t .blk{gap:10px 22px}body.t .blk svg{margin-bottom:4px}
+@media print{body.t .blk svg{width:var(--pw)!important}body.t .cols{column-count:2;column-gap:7mm;column-rule:1px dashed #ccc}body.t .blk{display:block}body.t .tw{break-before:auto}body.t .sp h3,body.t .tw h2{break-after:avoid}}

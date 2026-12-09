@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット9 じぶんのブロック</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット9 じぶんのブロック　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit08_ろんり/teacher/先生用_ユニット8.html">◀ 先生用 ユニット8 くらべる・ろんり</a><a class="next" href="../../unit10_クローン/teacher/先生用_ユニット10.html">先生用 ユニット10 クローン ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット9 じぶんのブロック　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>9-1　図形ブロック</h2><div class="sp"><h3>スプライト：鉛筆（Pencil）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (-30) 、y座標を (-60) にする
+(90 v) 度に向ける
+ペンを下ろす
+しかく :: custom
+ペンを上げる
+y座標を (60) ずつ変える
+ペンを下ろす
+さんかく :: custom
+ペンを上げる</pre><pre class="blocks">定義 しかく
+(4) 回繰り返す
+(60) 歩動かす
+@turnLeft (90) 度回す
+end</pre><pre class="blocks">定義 さんかく
+(3) 回繰り返す
+(60) 歩動かす
+@turnLeft (120) 度回す
+end</pre></div></div></section><section class="tw"><h2>9-2　町をつくろう</h2><div class="sp"><h3>スプライト：鉛筆（Pencil）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (-200) 、y座標を (-80) にする
+(90 v) 度に向ける
+いえ (50) :: custom
+x座標を (80) ずつ変える
+いえ (90) :: custom
+x座標を (120) ずつ変える
+いえ (40) :: custom
+x座標を (70) ずつ変える
+いえ (70) :: custom</pre><pre class="blocks">定義 いえ (おおきさ :: custom-arg)
+ペンを下ろす
+しかく (おおきさ :: custom-arg) :: custom
+ペンを上げる
+y座標を (おおきさ :: custom-arg) ずつ変える
+ペンを下ろす
+さんかく (おおきさ :: custom-arg) :: custom
+ペンを上げる
+y座標を ((0) - (おおきさ :: custom-arg)) ずつ変える</pre><pre class="blocks">定義 しかく (おおきさ :: custom-arg)
+(4) 回繰り返す
+(おおきさ :: custom-arg) 歩動かす
+@turnLeft (90) 度回す
+end</pre><pre class="blocks">定義 さんかく (おおきさ :: custom-arg)
+(3) 回繰り返す
+(おおきさ :: custom-arg) 歩動かす
+@turnLeft (120) 度回す
+end</pre></div></div></section><section class="tw"><h2>9-3　ダンスブロック</h2><div class="sp"><h3>スプライト：ダンサー（Ballerina）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (-60) にする
+(90 v) 度に向ける
+(2) 回繰り返す
+ステップ :: custom
+ジャンプ (2) :: custom
+まわる :: custom
+ステップ :: custom
+ジャンプ (1) :: custom
+end</pre><pre class="blocks">定義 ステップ
+x座標を (20) ずつ変える
+次のコスチュームにする
+(0.3) 秒待つ
+x座標を (-20) ずつ変える
+次のコスチュームにする
+(0.3) 秒待つ</pre><pre class="blocks">定義 ジャンプ (かいすう :: custom-arg)
+(かいすう :: custom-arg) 回繰り返す
+y座標を (40) ずつ変える
+(0.2) 秒待つ
+y座標を (-40) ずつ変える
+(0.2) 秒待つ
+end</pre><pre class="blocks">定義 まわる
+(12) 回繰り返す
+@turnRight (30) 度回す
+end</pre></div></div></section><section class="tw"><h2>9-4　まとめ：お絵かきスタンプ</h2><div class="sp"><h3>スプライト：鉛筆（Pencil）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+隠す
+ずっと
+もし &lt;マウスが押された&gt; なら
+ペンを上げる
+x座標を (マウスのx座標) 、y座標を (マウスのy座標) にする
+ペンの (色 v) を ((0) から (100) までの乱数) にする
+ペンを下ろす
+はな ((20) から (50) までの乱数) :: custom
+ペンを上げる
+&lt;&lt;マウスが押された&gt; ではない&gt; まで待つ
+end
+end</pre><pre class="blocks">定義 はな (おおきさ :: custom-arg)
+(8) 回繰り返す
+(4) 回繰り返す
+(おおきさ :: custom-arg) 歩動かす
+@turnLeft (90) 度回す
+end
+@turnLeft (45) 度回す
+end</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit08_ろんり/teacher/先生用_ユニット8.html">◀ 先生用 ユニット8 くらべる・ろんり</a><a class="next" href="../../unit10_クローン/teacher/先生用_ユニット10.html">先生用 ユニット10 クローン ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

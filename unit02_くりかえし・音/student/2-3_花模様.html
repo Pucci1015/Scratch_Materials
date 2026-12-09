@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>2-3 花模様</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"2-3 花模様　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="" data-scale="0.85"><nav class="nav"><a class="prev" href="../../unit02_くりかえし・音/student/2-2_いろいろな形.html">◀ 2-2 いろいろな形</a><a class="next" href="../../unit02_くりかえし・音/student/2-4_星とうずまき.html">2-4 星とうずまき ▶</a></nav><div class="page"><div class="top"><div class="num">2-3</div><h1><ruby>花<rt>はな</rt></ruby><ruby>模様<rt>もよう</rt></ruby></h1></div><section class="make"><img src="../images/2-3_kansei.png" alt="完成画面"><div><h2><ruby>作<rt>つく</rt></ruby>るもの</h2><p><ruby>正方形<rt>せいほうけい</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>回<rt>まわ</rt></ruby>しながら<ruby>何回<rt>なんかい</rt></ruby>も<ruby>描<rt>か</rt></ruby>いて、<ruby>花<rt>はな</rt></ruby>のような<ruby>模様<rt>もよう</rt></ruby>を<ruby>作<rt>つく</rt></ruby>るよ。</p><h3><ruby>使<rt>つか</rt></ruby>うスプライト</h3><p>・<b><ruby>鉛筆<rt>えんぴつ</rt></ruby></b>：「スプライトを<ruby>選<rt>えら</rt></ruby>ぶ」からPencilを<ruby>選<rt>えら</rt></ruby>ぼう。<ruby>鉛筆<rt>えんぴつ</rt></ruby>の<ruby>先<rt>さき</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせておこう（やり<ruby>方<rt>かた</rt></ruby>は2-1）。ネコは<ruby>消<rt>け</rt></ruby>しておこう。</p></div></section><section class="step"><div class="sh"><span class="badge intro">はじめに</span><span class="stitle">くりかえしの<ruby>中<rt>なか</rt></ruby>にくりかえし</span></div><ul class="intro-list"><li>「<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>す」の<ruby>中<rt>なか</rt></ruby>に、もう1つ「<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>す」を<ruby>入<rt>い</rt></ruby>れることができるよ。</li><li><ruby>下<rt>した</rt></ruby>のプログラムでは、<ruby>内<rt>うち</rt></ruby>がわの4<ruby>回<rt>かい</rt></ruby>（<ruby>正方形<rt>せいほうけい</rt></ruby>1つ）が<ruby>終<rt>お</rt></ruby>わるたびに10<ruby>度回<rt>どまわ</rt></ruby>って、それを36<ruby>回<rt>かい</rt></ruby>くりかえすよ。</li></ul><div class="blk"><pre class="blocks">(36) 回繰り返す
+(4) 回繰り返す
+(80) 歩動かす
+@turnLeft (90) 度回す
+end
+@turnLeft (10) 度回す
+end</pre></div></section><section class="step"><div class="sh"><span class="badge">ステップ1</span><span class="stitle"><ruby>正方形<rt>せいほうけい</rt></ruby>を1つ<ruby>描<rt>か</rt></ruby>こう</span></div><div class="sg"><div class="sl"><p>「ペン」の<ruby>拡張機能<rt>かくちょうきのう</rt></ruby>を<ruby>追加<rt>ついか</rt></ruby>してから、<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>に<ruby>正方形<rt>せいほうけい</rt></ruby>を<ruby>描<rt>か</rt></ruby>こう。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#0fBD8C">ペン</span><span class="chip" style="background:#4C97FF"><ruby>動き<rt>うごき</rt></ruby></span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (0) 、y座標を (0) にする
+(90 v) 度に向ける
+ペンを下ろす
+(4) 回繰り返す
+(80) 歩動かす
+@turnLeft (90) 度回す
+end</pre></div></div><div class="sr"><img src="../images/2-3_step1.png" alt=""></div></div><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>から<ruby>正方形<rt>せいほうけい</rt></ruby>が<ruby>描<rt>か</rt></ruby>ければOK</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ2</span><span class="stitle"><ruby>回<rt>まわ</rt></ruby>しながら36<ruby>回<rt>かい</rt></ruby><ruby>描<rt>か</rt></ruby>こう</span></div><div class="sg"><div class="sl"><p>「10<ruby>回繰<rt>かいく</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>す」で、<ruby>正方形<rt>せいほうけい</rt></ruby>の「4<ruby>回繰<rt>かいく</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>す」をまるごと<ruby>囲<rt>かこ</rt></ruby>もう。</p><p>そのすぐ<ruby>下<rt>した</rt></ruby>（<ruby>外<rt>そと</rt></ruby>がわの<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>しの<ruby>中<rt>なか</rt></ruby>）に「10<ruby>度回<rt>どまわ</rt></ruby>す」を<ruby>入<rt>い</rt></ruby>れて、10を36に<ruby>変<rt>か</rt></ruby>えよう。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#0fBD8C">ペン</span><span class="chip" style="background:#4C97FF"><ruby>動き<rt>うごき</rt></ruby></span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (0) 、y座標を (0) にする
+(90 v) 度に向ける
+ペンを下ろす
+(36) 回繰り返す
+(4) 回繰り返す
+(80) 歩動かす
+@turnLeft (90) 度回す
+end
+@turnLeft (10) 度回す
+end
+ペンを上げる</pre></div></div><div class="sr"><img src="../images/2-3_step2.png" alt=""></div></div><ul class="tips"><li>くりかえしの<ruby>中<rt>なか</rt></ruby>に、くりかえしが<ruby>入<rt>はい</rt></ruby>っているよ。<ruby>中<rt>なか</rt></ruby>の4<ruby>回<rt>かい</rt></ruby>が<ruby>終<rt>お</rt></ruby>わるたびに、10<ruby>度回<rt>どまわ</rt></ruby>るよ。</li><li>「10<ruby>度回<rt>どまわ</rt></ruby>す」を<ruby>内<rt>うち</rt></ruby>がわに<ruby>入<rt>い</rt></ruby>れてしまうと、<ruby>形<rt>かたち</rt></ruby>がくずれるよ。</li></ul><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：<ruby>花<rt>はな</rt></ruby>のような<ruby>模様<rt>もよう</rt></ruby>が<ruby>描<rt>か</rt></ruby>ければOK</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ3</span><span class="stitle"><ruby>数<rt>かず</rt></ruby>を<ruby>変<rt>か</rt></ruby>えてみよう</span></div><div class="sg"><div class="sl"><p><ruby>外<rt>そと</rt></ruby>がわの「36<ruby>回<rt>かい</rt></ruby>」を12に、「10<ruby>度<rt>ど</rt></ruby>」を30に<ruby>変<rt>か</rt></ruby>えてみよう。</p><p><ruby>他<rt>ほか</rt></ruby>の<ruby>数<rt>かず</rt></ruby>にもしてみよう。<ruby>終<rt>お</rt></ruby>わったら36<ruby>回<rt>かい</rt></ruby>・10<ruby>度<rt>ど</rt></ruby>にもどそう。</p></div><div class="sr"><img src="../images/2-3_step3.png" alt=""></div></div><ul class="tips"><li><ruby>回数<rt>かいすう</rt></ruby>×<ruby>角度<rt>かくど</rt></ruby>が360になると、きれいな<ruby>花<rt>はな</rt></ruby>になるよ（12×30＝360）。</li></ul><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：<ruby>模様<rt>もよう</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>が<ruby>変<rt>か</rt></ruby>わればOK</div></div></section></div><nav class="nav"><a class="prev" href="../../unit02_くりかえし・音/student/2-2_いろいろな形.html">◀ 2-2 いろいろな形</a><a class="next" href="../../unit02_くりかえし・音/student/2-4_星とうずまき.html">2-4 星とうずまき ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット6 けいさん</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット6 けいさん　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit05_へんすう/teacher/先生用_ユニット5.html">◀ 先生用 ユニット5 へんすう</a><a class="next" href="../../unit07_リスト/teacher/先生用_ユニット7.html">先生用 ユニット7 リスト ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット6 けいさん　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>6-1　足し算マシン</h2><div class="sp"><h3>スプライト：ロボット（Retro Robot）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[1つめの かずは？] と聞いて待つ
+[かず1 v] を (答え) にする
+[2つめの かずは？] と聞いて待つ
+[かず2 v] を (答え) にする
+([こたえは] と ((かず1) + (かず2))) と (3) 秒言う</pre></div></div></section><section class="tw"><h2>6-2　引き算・かけ算マシン</h2><div class="sp"><h3>スプライト：ロボット（Retro Robot）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[1つめの かずは？] と聞いて待つ
+[かず1 v] を (答え) にする
+[2つめの かずは？] と聞いて待つ
+[かず2 v] を (答え) にする
+([ひくと] と ((かず1) - (かず2))) と (2) 秒言う
+([かけると] と ((かず1) * (かず2))) と (2) 秒言う</pre></div></div></section><section class="tw"><h2>6-3　計算機</h2><div class="sp"><h3>スプライト：ロボット（Retro Robot）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[1つめの かずは？] と聞いて待つ
+[かず1 v] を (答え) にする
+[2つめの かずは？] と聞いて待つ
+[かず2 v] を (答え) にする
+[きごうを クリックしてね] と言う</pre><pre class="blocks">(けいさん v) を受け取ったとき
+もし &lt;(きごう) = [+]&gt; なら
+([たすと] と ((かず1) + (かず2))) と言う
+end
+もし &lt;(きごう) = [-]&gt; なら
+([ひくと] と ((かず1) - (かず2))) と言う
+end
+もし &lt;(きごう) = [*]&gt; なら
+([かけると] と ((かず1) * (かず2))) と言う
+end
+もし &lt;(きごう) = [/]&gt; なら
+([わると] と ((かず1) / (かず2))) と言う
+end</pre></div></div><div class="sp"><h3>スプライト：たす</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[きごう v] を [+] にする
+(けいさん v) を送る</pre></div></div><div class="sp"><h3>スプライト：ひく</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[きごう v] を [-] にする
+(けいさん v) を送る</pre></div></div><div class="sp"><h3>スプライト：かける</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[きごう v] を [*] にする
+(けいさん v) を送る</pre></div></div><div class="sp"><h3>スプライト：わる</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[きごう v] を [/] にする
+(けいさん v) を送る</pre></div></div></section><section class="tw"><h2>6-4　九九クイズ</h2><div class="sp"><h3>スプライト：先生（Owl）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[せいかい v] を [0] にする
+(10) 回繰り返す
+[かず1 v] を ((1) から (9) までの乱数) にする
+[かず2 v] を ((1) から (9) までの乱数) にする
+(((かず1) と [ かける ]) と ((かず2) と [ は？])) と聞いて待つ
+もし &lt;(答え) = ((かず1) * (かず2))&gt; なら
+[せいかい！] と (1) 秒言う
+[せいかい v] を (1) ずつ変える
+でなければ
+([ざんねん、こたえは] と ((かず1) * (かず2))) と (2) 秒言う
+end
+end
+(([10もんちゅう ] と (せいかい)) と [もん せいかい！]) と (3) 秒言う</pre></div></div></section><section class="tw"><h2>6-5　貯金箱</h2><div class="sp"><h3>スプライト：貯金箱（Jar）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[ちょきん v] を [0] にする
+[もくひょう v] を [500] にする</pre><pre class="blocks">(チャリン v) を受け取ったとき
+もし &lt;(ちょきん) &lt; (もくひょう)&gt; なら
+(([あと] と ((もくひょう) - (ちょきん))) と [えん]) と言う
+でなければ
+[たまった！] と言う
+end</pre></div></div><div class="sp"><h3>スプライト：10円玉</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[ちょきん v] を (10) ずつ変える
+(チャリン v) を送る</pre></div></div><div class="sp"><h3>スプライト：100円玉</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[ちょきん v] を (100) ずつ変える
+(チャリン v) を送る</pre></div></div></section><section class="tw"><h2>6-6　まとめ：お店屋さん</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[りんご v] を [0] にする
+[バナナ v] を [0] にする
+[ごうけい v] を [0] にする</pre><pre class="blocks">(けいさん v) を受け取ったとき
+[ごうけい v] を (((りんご) * (100)) + ((バナナ) * (50))) にする
+(([ごうけい] と (ごうけい)) と [えん]) と (2) 秒言う</pre><pre class="blocks">このスプライトが押されたとき
+[いくら はらいますか？] と聞いて待つ
+(([おつりは] と ((答え) - (ごうけい))) と [えんです]) と (3) 秒言う</pre></div></div><div class="sp"><h3>スプライト：りんご（Apple）</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[りんご v] を (1) ずつ変える
+(けいさん v) を送る</pre></div></div><div class="sp"><h3>スプライト：バナナ（Bananas）</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[バナナ v] を (1) ずつ変える
+(けいさん v) を送る</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit05_へんすう/teacher/先生用_ユニット5.html">◀ 先生用 ユニット5 へんすう</a><a class="next" href="../../unit07_リスト/teacher/先生用_ユニット7.html">先生用 ユニット7 リスト ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

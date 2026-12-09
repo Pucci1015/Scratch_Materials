@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット8 くらべる・ろんり</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット8 くらべる・ろんり　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit07_リスト/teacher/先生用_ユニット7.html">◀ 先生用 ユニット7 リスト</a><a class="next" href="../../unit09_ブロック定義/teacher/先生用_ユニット9.html">先生用 ユニット9 じぶんのブロック ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット8 くらべる・ろんり　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>8-1　数あてゲーム</h2><div class="sp"><h3>スプライト：魔法使い（Wizard）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[こたえ v] を ((1) から (20) までの乱数) にする
+[かいすう v] を [0] にする
+[1から20の かずを あててね] と (2) 秒言う
+&lt;(答え) = (こたえ)&gt; まで繰り返す
+[いくつ？] と聞いて待つ
+[かいすう v] を (1) ずつ変える
+もし &lt;(答え) &gt; (こたえ)&gt; なら
+[もっと ちいさいよ] と (1) 秒言う
+end
+もし &lt;(答え) &lt; (こたえ)&gt; なら
+[もっと おおきいよ] と (1) 秒言う
+end
+end
+(([あたり！ ] と (かいすう)) と [かいめ だよ]) と (3) 秒言う</pre></div></div></section><section class="tw"><h2>8-2　どっちが大きい？</h2><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[ポイント v] を [0] にする
+(もんだい v) を送る</pre><pre class="blocks">(もんだい v) を受け取ったとき
+[ひだり v] を ((1) から (99) までの乱数) にする
+[みぎ v] を ((1) から (99) までの乱数) にする
+(カード v) を送る</pre></div></div><div class="sp"><h3>スプライト：カード1</h3><div class="blk"><pre class="blocks">(カード v) を受け取ったとき
+(ひだり) と言う</pre><pre class="blocks">このスプライトが押されたとき
+もし &lt;(ひだり) &gt; (みぎ)&gt; なら
+[せいかい！] と (1) 秒言う
+[ポイント v] を (1) ずつ変える
+でなければ
+[ざんねん] と (1) 秒言う
+end
+(もんだい v) を送る</pre></div></div><div class="sp"><h3>スプライト：カード2</h3><div class="blk"><pre class="blocks">(カード v) を受け取ったとき
+(みぎ) と言う</pre><pre class="blocks">このスプライトが押されたとき
+もし &lt;(みぎ) &gt; (ひだり)&gt; なら
+[せいかい！] と (1) 秒言う
+[ポイント v] を (1) ずつ変える
+でなければ
+[ざんねん] と (1) 秒言う
+end
+(もんだい v) を送る</pre></div></div></section><section class="tw"><h2>8-3　宝箱</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-180) 、y座標を (-100) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (5) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-5) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (5) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-5) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：かぎ（Key）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+表示する
+x座標を (150) 、y座標を (110) にする
+ずっと
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[かぎ v] を [1] にする
+隠す
+end
+end</pre></div></div><div class="sp"><h3>スプライト：宝箱（Gift）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[かぎ v] を [0] にする
+コスチュームを (gift-a v) にする
+ずっと
+もし &lt;&lt;(スプライト1 v) に触れた&gt; かつ &lt;(かぎ) = [1]&gt;&gt; なら
+コスチュームを (gift-b v) にする
+[ひらいた！] と (2) 秒言う
+[このスクリプトを止める v]
+end
+もし &lt;&lt;(スプライト1 v) に触れた&gt; かつ &lt;&lt;(かぎ) = [1]&gt; ではない&gt;&gt; なら
+[かぎが いるよ] と (1) 秒言う
+end
+end</pre></div></div></section><section class="tw"><h2>8-4　横断歩道</h2><div class="sp"><h3>スプライト：信号</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+コスチュームを (あお v) にする
+[しんごう v] を [あお] にする
+(4) 秒待つ
+コスチュームを (あか v) にする
+[しんごう v] を [あか] にする
+(4) 秒待つ
+end</pre></div></div><div class="sp"><h3>スプライト：車（Convertible 2）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-240) 、y座標を (0) にする
+ずっと
+x座標を (6) ずつ変える
+もし &lt;(x座標) &gt; [240]&gt; なら
+x座標を (-240) にする
+((1) から (3) までの乱数) 秒待つ
+end
+end</pre></div></div><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (-150) にする
+ずっと
+もし &lt;&lt;(しんごう) = [あか]&gt; または &lt;((Convertible 2 v) までの距離) &lt; [110]&gt;&gt; なら
+[とまれ！] と言う
+でなければ
+[] と言う
+y座標を (2) ずつ変える
+end
+もし &lt;(y座標) &gt; [150]&gt; なら
+[わたれた！] と (1) 秒言う
+x座標を (0) 、y座標を (-150) にする
+end
+end</pre></div></div></section><section class="tw"><h2>8-5　ジャンプアクション①</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (100) にする
+[はやさ v] を [0] にする
+ずっと
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-100]&gt; なら
+y座標を (-100) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-100]&gt;&gt; なら
+[はやさ v] を [15] にする
+end
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (4) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-4) ずつ変える
+end
+end</pre></div></div></section><section class="tw"><h2>8-6　ジャンプアクション②</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-200) 、y座標を (-60) にする
+[はやさ v] を [0] にする
+ずっと
+[はやさ v] を (-1) ずつ変える
+y座標を (はやさ) ずつ変える
+もし &lt;&lt;[#4caf50] 色に触れた&gt; または &lt;(Paddle v) に触れた&gt;&gt; なら
+y座標を ((0) - (はやさ)) ずつ変える
+[はやさ v] を [0] にする
+もし &lt;(スペース v) キーが押された&gt; なら
+[はやさ v] を [15] にする
+end
+end
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (4) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-4) ずつ変える
+end
+もし &lt;(y座標) &lt; [-170]&gt; なら
+x座標を (-200) 、y座標を (-60) にする
+[はやさ v] を [0] にする
+end
+end</pre></div></div></section><section class="tw"><h2>8-7　まとめ：アスレチックゲーム</h2><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[コイン v] を [0] にする</pre></div></div><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-200) 、y座標を (-60) にする
+[はやさ v] を [0] にする
+ずっと
+[はやさ v] を (-1) ずつ変える
+y座標を (はやさ) ずつ変える
+もし &lt;&lt;[#4caf50] 色に触れた&gt; または &lt;(Paddle v) に触れた&gt;&gt; なら
+y座標を ((0) - (はやさ)) ずつ変える
+[はやさ v] を [0] にする
+もし &lt;(スペース v) キーが押された&gt; なら
+[はやさ v] を [15] にする
+end
+end
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (4) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-4) ずつ変える
+end
+もし &lt;(y座標) &lt; [-170]&gt; なら
+x座標を (-200) 、y座標を (-60) にする
+[はやさ v] を [0] にする
+end
+end</pre></div></div><div class="sp"><h3>スプライト：コイン1〜3（Crystal）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+表示する
+x座標を (-50) 、y座標を (-60) にする
+&lt;(スプライト1 v) に触れた&gt; まで待つ
+[コイン v] を (1) ずつ変える
+(collect v) の音を鳴らす
+隠す</pre></div></div><div class="sp"><h3>スプライト：ゴール（Star）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;&lt;(スプライト1 v) に触れた&gt; かつ &lt;(コイン) &gt; [2]&gt;&gt; なら
+[クリア！] と (2) 秒言う
+[すべてを止める v]
+end
+もし &lt;&lt;(スプライト1 v) に触れた&gt; かつ &lt;(コイン) &lt; [3]&gt;&gt; なら
+[コインが たりないよ] と (1) 秒言う
+end
+end</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit07_リスト/teacher/先生用_ユニット7.html">◀ 先生用 ユニット7 リスト</a><a class="next" href="../../unit09_ブロック定義/teacher/先生用_ユニット9.html">先生用 ユニット9 じぶんのブロック ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

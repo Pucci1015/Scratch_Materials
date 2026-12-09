@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>3-2 ラジコンカー</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"3-2 ラジコンカー　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="" data-scale="0.85"><nav class="nav"><a class="prev" href="../../unit03_もし/student/3-1_ネコとネズミの追いかけっこ.html">◀ 3-1 ネコとネズミの追いかけっこ</a><a class="next" href="../../unit03_もし/student/3-3_迷路①.html">3-3 迷路① ▶</a></nav><div class="page"><div class="top"><div class="num">3-2</div><h1>ラジコンカー</h1></div><section class="make"><img src="../images/3-2_kansei.png" alt="完成画面"><div><h2><ruby>作<rt>つく</rt></ruby>るもの</h2><p><ruby>矢印<rt>やじるし</rt></ruby>キーを<ruby>押<rt>お</rt></ruby>している<ruby>間<rt>あいだ</rt></ruby>だけ、<ruby>車<rt>くるま</rt></ruby>がその<ruby>向<rt>む</rt></ruby>きに<ruby>走<rt>はし</rt></ruby>るよ。</p><h3><ruby>使<rt>つか</rt></ruby>うスプライト</h3><p>・<b><ruby>車<rt>くるま</rt></ruby></b>：「スプライトを<ruby>選<rt>えら</rt></ruby>ぶ」から<ruby>選<rt>えら</rt></ruby>ぼう（<ruby>例<rt>れい</rt></ruby>：Convertible 2）。ネコは<ruby>消<rt>け</rt></ruby>しておこう。</p></div></section><section class="step"><div class="sh"><span class="badge intro">はじめに</span><span class="stitle">キーで<ruby>動<rt>うご</rt></ruby>かす<ruby>仕組<rt>しく</rt></ruby>み</span></div><ul class="intro-list"><li>「<span class="kbd">→</span>キーが<ruby>押<rt>お</rt></ruby>された」は、そのキーを<ruby>押<rt>お</rt></ruby>している<ruby>間<rt>あいだ</rt></ruby>だけ「はい」になる<ruby>六角形<rt>ろっかくけい</rt></ruby>のブロックだよ。</li><li>「ずっと」の<ruby>中<rt>なか</rt></ruby>で「もし<span class="kbd">→</span>キーが<ruby>押<rt>お</rt></ruby>されたなら」とすると、<ruby>押<rt>お</rt></ruby>している<ruby>間<rt>あいだ</rt></ruby>ずっと<ruby>動<rt>うご</rt></ruby>きつづけるよ。</li><li>x<ruby>座標<rt>ざひょう</rt></ruby>は<ruby>横<rt>よこ</rt></ruby>、y<ruby>座標<rt>ざひょう</rt></ruby>は<ruby>縦<rt>たて</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>（1-5で<ruby>習<rt>なら</rt></ruby>ったね）。「○ずつ<ruby>変<rt>か</rt></ruby>える」で<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>動<rt>うご</rt></ruby>かすよ。</li><li>キーの<ruby>名前<rt>なまえ</rt></ruby>：<span class="kbd">→</span><ruby>右向<rt>みぎむ</rt></ruby>き<ruby>矢印<rt>やじるし</rt></ruby>　<span class="kbd">←</span><ruby>左向<rt>ひだりむ</rt></ruby>き<ruby>矢印<rt>やじるし</rt></ruby>　<span class="kbd">↑</span><ruby>上向<rt>うえむ</rt></ruby>き<ruby>矢印<rt>やじるし</rt></ruby>　<span class="kbd">↓</span><ruby>下向<rt>したむ</rt></ruby>き<ruby>矢印<rt>やじるし</rt></ruby></li></ul><div class="blk"><pre class="blocks">ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (5) ずつ変える
+end
+end</pre></div></section><section class="step"><div class="sh"><span class="badge">ステップ1</span><span class="stitle"><ruby>車<rt>くるま</rt></ruby>を<ruby>出<rt>だ</rt></ruby>そう</span></div><div class="sg"><div class="sl"><p>「スプライトを<ruby>選<rt>えら</rt></ruby>ぶ」から<ruby>車<rt>くるま</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぼう（<ruby>例<rt>れい</rt></ruby>：Convertible 2）。</p><p>ネコは<ruby>使<rt>つか</rt></ruby>わないので、スプライトのリストでネコの<ruby>右上<rt>みぎうえ</rt></ruby>のゴミ<ruby>箱<rt>ばこ</rt></ruby>を<ruby>押<rt>お</rt></ruby>して<ruby>消<rt>け</rt></ruby>そう。</p></div><div class="sr"><img src="../images/3-2_step1.png" alt=""></div></div><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：ステージに<ruby>車<rt>くるま</rt></ruby>だけがいればOK</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ2</span><span class="stitle">→キーで<ruby>右<rt>みぎ</rt></ruby>へ<ruby>走<rt>はし</rt></ruby>らせよう</span></div><div class="sg"><div class="sl"><p>「ずっと」の<ruby>中<rt>なか</rt></ruby>で、「もし→キーが<ruby>押<rt>お</rt></ruby>されたなら、x<ruby>座標<rt>ざひょう</rt></ruby>を5ずつ<ruby>変<rt>か</rt></ruby>える」をくりかえすよ。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#4C97FF"><ruby>動き<rt>うごき</rt></ruby></span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span><span class="chip" style="background:#5CB1D6"><ruby>調べる<rt>しらべる</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (0) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (5) ずつ変える
+end
+end</pre></div></div><div class="sr"><img src="../images/3-2_step2.png" alt=""></div></div><ul class="tips"><li>「もし」は「<ruby>制御<rt>せいぎょ</rt></ruby>」、「キーが<ruby>押<rt>お</rt></ruby>された」は「<ruby>調<rt>しら</rt></ruby>べる」の<ruby>仲間<rt>なかま</rt></ruby>にあるよ。▼でキーを<ruby>選<rt>えら</rt></ruby>ぼう。</li><li>x<ruby>座標<rt>ざひょう</rt></ruby>は<ruby>横<rt>よこ</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>。<ruby>増<rt>ふ</rt></ruby>やすと<ruby>右<rt>みぎ</rt></ruby>へ、<ruby>減<rt>へ</rt></ruby>らすと<ruby>左<rt>ひだり</rt></ruby>へ<ruby>動<rt>うご</rt></ruby>くよ。</li></ul><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：<span class="kbd">→</span>キーを<ruby>押<rt>お</rt></ruby>している<ruby>間<rt>あいだ</rt></ruby>だけ、<ruby>右<rt>みぎ</rt></ruby>へ<ruby>走<rt>はし</rt></ruby>ればOK</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ3</span><span class="stitle">←キーで<ruby>左<rt>ひだり</rt></ruby>へ<ruby>走<rt>はし</rt></ruby>らせよう</span></div><div class="sg"><div class="sl"><p>「もし」のブロックを<ruby>右<rt>みぎ</rt></ruby>クリックして「<ruby>複製<rt>ふくせい</rt></ruby>」すると<ruby>早<rt>はや</rt></ruby>いよ。キーを「<ruby>左向<rt>ひだりむ</rt></ruby>き<ruby>矢印<rt>やじるし</rt></ruby>」に、5を-5に<ruby>変<rt>か</rt></ruby>えよう。</p><p><ruby>向<rt>む</rt></ruby>きも<ruby>変<rt>か</rt></ruby>わるように、「90<ruby>度<rt>ど</rt></ruby>に<ruby>向<rt>む</rt></ruby>ける」と「-90<ruby>度<rt>ど</rt></ruby>に<ruby>向<rt>む</rt></ruby>ける」を<ruby>入<rt>い</rt></ruby>れよう。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#4C97FF"><ruby>動き<rt>うごき</rt></ruby></span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span><span class="chip" style="background:#5CB1D6"><ruby>調べる<rt>しらべる</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (0) にする
+回転方法を [左右のみ v] にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+(90 v) 度に向ける
+x座標を (5) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+(-90 v) 度に向ける
+x座標を (-5) ずつ変える
+end
+end</pre></div></div><div class="sr"><img src="../images/3-2_step3.png" alt=""></div></div><ul class="tips"><li>-90<ruby>度<rt>ど</rt></ruby>は<ruby>左向<rt>ひだりむ</rt></ruby>き。<ruby>回転方法<rt>かいてんほうほう</rt></ruby>を<ruby>左右<rt>さゆう</rt></ruby>のみにしておくと、<ruby>逆<rt>さか</rt></ruby>さまにならないよ。</li></ul><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：<span class="kbd">→</span><span class="kbd">←</span>で<ruby>左右<rt>さゆう</rt></ruby>に<ruby>走<rt>はし</rt></ruby>って、<ruby>車<rt>くるま</rt></ruby>の<ruby>向<rt>む</rt></ruby>きも<ruby>変<rt>か</rt></ruby>わればOK</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ4</span><span class="stitle"><ruby>上下<rt>じょうげ</rt></ruby>にも<ruby>走<rt>はし</rt></ruby>らせよう</span></div><div class="sg"><div class="sl"><p>y<ruby>座標<rt>ざひょう</rt></ruby>は<ruby>縦<rt>たて</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>だよ。<span class="kbd">↑</span>と<span class="kbd">↓</span>の「もし」を<ruby>付<rt>つ</rt></ruby>け<ruby>足<rt>た</rt></ruby>そう。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#4C97FF"><ruby>動き<rt>うごき</rt></ruby></span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span><span class="chip" style="background:#5CB1D6"><ruby>調べる<rt>しらべる</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (0) にする
+回転方法を [左右のみ v] にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+(90 v) 度に向ける
+x座標を (5) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+(-90 v) 度に向ける
+x座標を (-5) ずつ変える
+end
+もし &lt;(上向き矢印 v) キーが押された&gt; なら
+y座標を (5) ずつ変える
+end
+もし &lt;(下向き矢印 v) キーが押された&gt; なら
+y座標を (-5) ずつ変える
+end
+end</pre></div></div><div class="sr"><img src="../images/3-2_step4.png" alt=""></div></div><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：4つの<ruby>矢印<rt>やじるし</rt></ruby>キーで、<ruby>上下左右<rt>じょうげさゆう</rt></ruby>に<ruby>走<rt>はし</rt></ruby>ればOK</div></div></section></div><nav class="nav"><a class="prev" href="../../unit03_もし/student/3-1_ネコとネズミの追いかけっこ.html">◀ 3-1 ネコとネズミの追いかけっこ</a><a class="next" href="../../unit03_もし/student/3-3_迷路①.html">3-3 迷路① ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

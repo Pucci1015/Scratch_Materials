@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット2 くりかえし・音</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット2 くりかえし・音　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit01_うごかす/teacher/先生用_ユニット1.html">◀ 先生用 ユニット1 うごかす</a><a class="next" href="../../unit03_もし/teacher/先生用_ユニット3.html">先生用 ユニット3 もし ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット2 くりかえし・音　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>2-1　お絵かきロボ</h2><div class="sp"><h3>スプライト：鉛筆</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (-50) 、y座標を (-50) にする
+(90 v) 度に向ける
+ペンを下ろす
+(4) 回繰り返す
+(100) 歩動かす
+@turnLeft (90) 度回す
+end
+ペンを上げる</pre></div></div></section><section class="tw"><h2>2-2　いろいろな形</h2><div class="sp"><h3>スプライト：鉛筆</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (-210) 、y座標を (-60) にする
+(90 v) 度に向ける
+ペンを下ろす
+(3) 回繰り返す
+(100) 歩動かす
+@turnLeft (120) 度回す
+end
+ペンを上げる
+x座標を (-60) 、y座標を (-60) にする
+ペンを下ろす
+(5) 回繰り返す
+(70) 歩動かす
+@turnLeft (72) 度回す
+end
+ペンを上げる
+x座標を (130) 、y座標を (-60) にする
+ペンを下ろす
+(36) 回繰り返す
+(10) 歩動かす
+@turnLeft (10) 度回す
+end
+ペンを上げる</pre></div></div></section><section class="tw"><h2>2-3　花模様</h2><div class="sp"><h3>スプライト：鉛筆</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (0) 、y座標を (0) にする
+(90 v) 度に向ける
+ペンを下ろす
+(36) 回繰り返す
+(4) 回繰り返す
+(80) 歩動かす
+@turnLeft (90) 度回す
+end
+@turnLeft (10) 度回す
+end
+ペンを上げる</pre></div></div></section><section class="tw"><h2>2-4　星とうずまき</h2><div class="sp"><h3>スプライト：鉛筆</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+全部消す
+ペンを上げる
+x座標を (-215) 、y座標を (50) にする
+(90 v) 度に向ける
+ペンの太さを (4) にする
+ペンを下ろす
+(5) 回繰り返す
+(150) 歩動かす
+@turnRight (144) 度回す
+ペンの (色 v) を (20) ずつ変える
+end
+ペンを上げる
+x座標を (110) 、y座標を (0) にする
+大きさを (10) %にする
+ペンを下ろす
+(40) 回繰り返す
+(大きさ) 歩動かす
+@turnLeft (90) 度回す
+大きさを (4) ずつ変える
+ペンの (色 v) を (5) ずつ変える
+end
+ペンを上げる
+大きさを (100) %にする</pre></div></div><div class="meta">うずまきは「大きさ」の値を「歩動かす」に入れて、くりかえすたびに少しずつ長く動かしています（変数を使わない方法）。</div></section><section class="tw"><h2>2-5　演奏会①</h2><div class="sp"><h3>スプライト：自分のキャラ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+楽器を (\(12\) フルート v) にする
+テンポを (90) にする
+音量を (50) %にする
+(60) の音符を (0.5) 拍鳴らす
+(60) の音符を (0.5) 拍鳴らす
+(67) の音符を (0.5) 拍鳴らす
+(67) の音符を (0.5) 拍鳴らす
+(69) の音符を (0.5) 拍鳴らす
+(69) の音符を (0.5) 拍鳴らす
+(67) の音符を (0.5) 拍鳴らす
+(0.5) 拍休む</pre></div></div></section><section class="tw"><h2>2-6　演奏会②</h2><div class="sp"><h3>スプライト：自分のキャラ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+楽器を (\(12\) フルート v) にする
+テンポを (90) にする
+音量を (50) %にする
+(2) 回繰り返す
+(60) の音符を (0.5) 拍鳴らす
+(60) の音符を (0.5) 拍鳴らす
+(67) の音符を (0.5) 拍鳴らす
+(67) の音符を (0.5) 拍鳴らす
+(69) の音符を (0.5) 拍鳴らす
+(69) の音符を (0.5) 拍鳴らす
+(67) の音符を (0.5) 拍鳴らす
+(0.5) 拍休む
+end</pre></div></div><div class="sp"><h3>スプライト：ドラム（Drum）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+(8) 回繰り返す
+(\(2\) バスドラム v) のドラムを (0.5) 拍鳴らす
+(\(6\) クローズハイハット v) のドラムを (0.5) 拍鳴らす
+end</pre></div></div></section><section class="tw"><h2>2-7　アクアリウム</h2><div class="sp"><h3>スプライト：魚1（Fish）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+回転方法を [左右のみ v] にする
+(どこかの場所 v) へ行く
+((1) から (360) までの乱数) 度に向ける
+ずっと
+(3) 歩動かす
+もし端に着いたら、跳ね返る
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+終わるまで (ocean wave v) の音を鳴らす
+end</pre></div></div><div class="sp"><h3>スプライト：魚2・3（魚1の複製）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+回転方法を [左右のみ v] にする
+(どこかの場所 v) へ行く
+((1) から (360) までの乱数) 度に向ける
+ずっと
+(3) 歩動かす
+もし端に着いたら、跳ね返る
+end</pre></div></div></section><section class="tw"><h2>2-8　パラパラアニメ</h2><div class="sp"><h3>スプライト：自分のキャラ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-180) 、y座標を (-50) にする
+(20) 回繰り返す
+次のコスチュームにする
+(10) 歩動かす
+(0.2) 秒待つ
+end</pre></div></div></section><section class="tw"><h2>2-9　まとめ：音の出るお絵かきアート</h2><div class="sp"><h3>スプライト：鉛筆</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+楽器を (\(16\) ビブラフォン v) にする
+全部消す
+ペンを上げる
+x座標を (0) 、y座標を (0) にする
+(90 v) 度に向ける
+ペンの太さを (3) にする
+ペンを下ろす
+(12) 回繰り返す
+(6) 回繰り返す
+(60) 歩動かす
+@turnLeft (60) 度回す
+end
+@turnLeft (30) 度回す
+ペンの (色 v) を (15) ずつ変える
+((60) から (72) までの乱数) の音符を (0.25) 拍鳴らす
+end
+ペンを上げる</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit01_うごかす/teacher/先生用_ユニット1.html">◀ 先生用 ユニット1 うごかす</a><a class="next" href="../../unit03_もし/teacher/先生用_ユニット3.html">先生用 ユニット3 もし ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

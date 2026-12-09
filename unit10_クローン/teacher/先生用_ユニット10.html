@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット10 クローン</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット10 クローン　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit09_ブロック定義/teacher/先生用_ユニット9.html">◀ 先生用 ユニット9 じぶんのブロック</a><a class="next" href="../../unit11_シューティング/teacher/先生用_ユニット11.html">先生用 ユニット11 よけよけシューティング ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット10 クローン　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>10-1　降る星</h2><div class="sp"><h3>スプライト：星（Star）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(0.3) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を ((-220) から (220) までの乱数) 、y座標を (180) にする
+表示する
+&lt;(y座標) &lt; [-170]&gt; まで繰り返す
+y座標を (-4) ずつ変える
+end
+このクローンを削除する</pre></div></div></section><section class="tw"><h2>10-2　花火</h2><div class="sp"><h3>スプライト：光（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+ずっと
+もし &lt;マウスが押された&gt; なら
+x座標を (マウスのx座標) 、y座標を (マウスのy座標) にする
+[色 v] の効果を ((0) から (200) までの乱数) にする
+(0 v) 度に向ける
+(12) 回繰り返す
+(自分自身 v) のクローンを作る
+@turnRight (30) 度回す
+end
+&lt;&lt;マウスが押された&gt; ではない&gt; まで待つ
+end
+end</pre><pre class="blocks">クローンされたとき
+[幽霊 v] の効果を (0) にする
+表示する
+(20) 回繰り返す
+(6) 歩動かす
+[幽霊 v] の効果を (5) ずつ変える
+end
+このクローンを削除する</pre></div></div></section><section class="tw"><h2>10-3　よけゲーム</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (-140) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (6) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-6) ずつ変える
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+[ライフ v] を [3] にする
+タイマーをリセット
+&lt;(ライフ) &lt; [1]&gt; まで待つ
+((((タイマー) を四捨五入) と [びょう ]) と [いきのこった！]) と (2) 秒言う
+[すべてを止める v]</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(0.8) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を ((-220) から (220) までの乱数) 、y座標を (180) にする
+表示する
+ずっと
+y座標を (-5) ずつ変える
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[ライフ v] を (-1) ずつ変える
+このクローンを削除する
+end
+もし &lt;(y座標) &lt; [-170]&gt; なら
+このクローンを削除する
+end
+end</pre></div></div></section><section class="tw"><h2>10-4　まとめ：シャボン玉割り</h2><div class="sp"><h3>スプライト：シャボン玉（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+[スコア v] を [0] にする
+タイマーをリセット
+&lt;(タイマー) &gt; [30]&gt; まで繰り返す
+(自分自身 v) のクローンを作る
+(0.5) 秒待つ
+end
+[すべてを止める v]</pre><pre class="blocks">クローンされたとき
+x座標を ((-220) から (220) までの乱数) 、y座標を (-170) にする
+大きさを ((50) から (120) までの乱数) %にする
+[幽霊 v] の効果を (30) にする
+表示する
+&lt;(y座標) &gt; [170]&gt; まで繰り返す
+y座標を (3) ずつ変える
+end
+このクローンを削除する</pre><pre class="blocks">このスプライトが押されたとき
+[スコア v] を (1) ずつ変える
+(Pop v) の音を鳴らす
+このクローンを削除する</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit09_ブロック定義/teacher/先生用_ユニット9.html">◀ 先生用 ユニット9 じぶんのブロック</a><a class="next" href="../../unit11_シューティング/teacher/先生用_ユニット11.html">先生用 ユニット11 よけよけシューティング ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

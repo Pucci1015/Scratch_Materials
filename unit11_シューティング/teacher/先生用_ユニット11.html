@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット11 よけよけシューティング</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット11 よけよけシューティング　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit10_クローン/teacher/先生用_ユニット10.html">◀ 先生用 ユニット10 クローン</a><a class="next" href="../../unit12_ぼうけんランナー/teacher/先生用_ユニット12.html">先生用 ユニット12 ぼうけんランナー ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット11 よけよけシューティング　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>11-1　ロケットを動かそう</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (-140) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end</pre></div></div></section><section class="tw"><h2>11-2　弾を撃とう</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (-140) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;&lt;(スペース v) キーが押された&gt; または &lt;マウスが押された&gt;&gt; なら
+たまをうつ :: custom
+end
+end</pre><pre class="blocks">定義 たまをうつ
+(Ball v) のクローンを作る
+(0.25) 秒待つ</pre></div></div><div class="sp"><h3>スプライト：弾（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">クローンされたとき
+(Rocketship v) へ行く
+表示する
+&lt;(y座標) &gt; [170]&gt; まで繰り返す
+y座標を (10) ずつ変える
+end
+このクローンを削除する</pre></div></div></section><section class="tw"><h2>11-3　敵を出そう</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (0) 、y座標を (-140) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;&lt;(スペース v) キーが押された&gt; または &lt;マウスが押された&gt;&gt; なら
+たまをうつ :: custom
+end
+end</pre><pre class="blocks">定義 たまをうつ
+(Ball v) のクローンを作る
+(0.25) 秒待つ</pre></div></div><div class="sp"><h3>スプライト：弾（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">クローンされたとき
+(Rocketship v) へ行く
+表示する
+&lt;(y座標) &gt; [170]&gt; まで繰り返す
+y座標を (10) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：敵（Ghost）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(1) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を ((-210) から (210) までの乱数) 、y座標を (180) にする
+表示する
+&lt;(y座標) &lt; [-170]&gt; まで繰り返す
+y座標を (-3) ずつ変える
+end
+このクローンを削除する</pre></div></div></section><section class="tw"><h2>11-4　当たり判定とスコア</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[スコア v] を [0] にする
+x座標を (0) 、y座標を (-140) にする
+ずっと
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;&lt;(スペース v) キーが押された&gt; または &lt;マウスが押された&gt;&gt; なら
+たまをうつ :: custom
+end
+end</pre><pre class="blocks">定義 たまをうつ
+(Ball v) のクローンを作る
+(0.25) 秒待つ</pre></div></div><div class="sp"><h3>スプライト：弾（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">クローンされたとき
+(Rocketship v) へ行く
+表示する
+&lt;&lt;(y座標) &gt; [170]&gt; または &lt;(Ghost v) に触れた&gt;&gt; まで繰り返す
+y座標を (10) ずつ変える
+end
+(0.05) 秒待つ
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：敵（Ghost）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(1) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+[たいりょく v] を [3] にする
+x座標を ((-210) から (210) までの乱数) 、y座標を (180) にする
+表示する
+&lt;(y座標) &lt; [-170]&gt; まで繰り返す
+y座標を (-3) ずつ変える
+もし &lt;(Ball v) に触れた&gt; なら
+[たいりょく v] を (-1) ずつ変える
+[幽霊 v] の効果を (25) ずつ変える
+(0.1) 秒待つ
+end
+もし &lt;(たいりょく) &lt; [1]&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div></section><section class="tw"><h2>11-5　ライフとゲームオーバー</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[スコア v] を [0] にする
+[ライフ v] を [3] にする
+x座標を (0) 、y座標を (-140) にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end
+(ゲームオーバー v) を送る</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;&lt;(スペース v) キーが押された&gt; または &lt;マウスが押された&gt;&gt; なら
+たまをうつ :: custom
+end
+end</pre><pre class="blocks">定義 たまをうつ
+(Ball v) のクローンを作る
+(0.25) 秒待つ</pre></div></div><div class="sp"><h3>スプライト：弾（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">クローンされたとき
+(Rocketship v) へ行く
+表示する
+&lt;&lt;(y座標) &gt; [170]&gt; または &lt;(Ghost v) に触れた&gt;&gt; まで繰り返す
+y座標を (10) ずつ変える
+end
+(0.05) 秒待つ
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：敵（Ghost）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(1) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+[たいりょく v] を [3] にする
+x座標を ((-210) から (210) までの乱数) 、y座標を (180) にする
+表示する
+&lt;(y座標) &lt; [-170]&gt; まで繰り返す
+y座標を (-3) ずつ変える
+もし &lt;((Rocketship v) までの距離) &lt; [100]&gt; なら
+[色 v] の効果を (100) にする
+でなければ
+[色 v] の効果を (0) にする
+end
+もし &lt;(Ball v) に触れた&gt; なら
+[たいりょく v] を (-1) ずつ変える
+[幽霊 v] の効果を (25) ずつ変える
+(0.1) 秒待つ
+end
+もし &lt;(たいりょく) &lt; [1]&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+もし &lt;(Rocketship v) に触れた&gt; なら
+[ライフ v] を (-1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：がめん</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(ゲームオーバー v) を受け取ったとき
+コスチュームを (ゲームオーバー v) にする
+表示する
+[最前面 v] へ移動する
+[すべてを止める v]</pre></div></div></section><section class="tw"><h2>11-6　タイトル画面</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+[スコア v] を [0] にする
+[ライフ v] を [3] にする
+x座標を (0) 、y座標を (-140) にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end
+(ゲームオーバー v) を送る</pre><pre class="blocks">(スタート v) を受け取ったとき
+ずっと
+もし &lt;&lt;(スペース v) キーが押された&gt; または &lt;マウスが押された&gt;&gt; なら
+たまをうつ :: custom
+end
+end</pre><pre class="blocks">定義 たまをうつ
+(Ball v) のクローンを作る
+(0.25) 秒待つ</pre></div></div><div class="sp"><h3>スプライト：弾（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">クローンされたとき
+(Rocketship v) へ行く
+表示する
+&lt;&lt;(y座標) &gt; [170]&gt; または &lt;(Ghost v) に触れた&gt;&gt; まで繰り返す
+y座標を (10) ずつ変える
+end
+(0.05) 秒待つ
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：敵（Ghost）</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(1) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+[たいりょく v] を [3] にする
+x座標を ((-210) から (210) までの乱数) 、y座標を (180) にする
+表示する
+&lt;(y座標) &lt; [-170]&gt; まで繰り返す
+y座標を (-3) ずつ変える
+もし &lt;((Rocketship v) までの距離) &lt; [100]&gt; なら
+[色 v] の効果を (100) にする
+でなければ
+[色 v] の効果を (0) にする
+end
+もし &lt;(Ball v) に触れた&gt; なら
+[たいりょく v] を (-1) ずつ変える
+[幽霊 v] の効果を (25) ずつ変える
+(0.1) 秒待つ
+end
+もし &lt;(たいりょく) &lt; [1]&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+もし &lt;(Rocketship v) に触れた&gt; なら
+[ライフ v] を (-1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：がめん</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+コスチュームを (タイトル v) にする
+表示する
+[最前面 v] へ移動する
+&lt;(スペース v) キーが押された&gt; まで待つ
+隠す
+(スタート v) を送る</pre><pre class="blocks">(ゲームオーバー v) を受け取ったとき
+コスチュームを (ゲームオーバー v) にする
+表示する
+[最前面 v] へ移動する
+[すべてを止める v]</pre></div></div></section><section class="tw"><h2>11-7　まとめ：レベルアップと記録</h2><div class="sp"><h3>スプライト：ロケット（Rocketship）</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+[スコア v] を [0] にする
+[ライフ v] を [3] にする
+[スピード v] を [3] にする
+[もくひょう v] を [10] にする
+x座標を (0) 、y座標を (-140) にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+もし &lt;(右向き矢印 v) キーが押された&gt; なら
+x座標を (8) ずつ変える
+end
+もし &lt;(左向き矢印 v) キーが押された&gt; なら
+x座標を (-8) ずつ変える
+end
+もし &lt;(x座標) &gt; [210]&gt; なら
+x座標を (210) にする
+end
+もし &lt;(x座標) &lt; [-210]&gt; なら
+x座標を (-210) にする
+end
+end
+(スコア) を [きろく v] に追加する
+(ゲームオーバー v) を送る</pre><pre class="blocks">(スタート v) を受け取ったとき
+ずっと
+もし &lt;&lt;(スペース v) キーが押された&gt; または &lt;マウスが押された&gt;&gt; なら
+たまをうつ :: custom
+end
+end</pre><pre class="blocks">定義 たまをうつ
+(Ball v) のクローンを作る
+(0.25) 秒待つ</pre></div></div><div class="sp"><h3>スプライト：弾（Ball）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">クローンされたとき
+(Rocketship v) へ行く
+表示する
+&lt;&lt;(y座標) &gt; [170]&gt; または &lt;(Ghost v) に触れた&gt;&gt; まで繰り返す
+y座標を (10) ずつ変える
+end
+(0.05) 秒待つ
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：敵（Ghost）</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+隠す
+ずっと
+(自分自身 v) のクローンを作る
+(1) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+[たいりょく v] を [3] にする
+x座標を ((-210) から (210) までの乱数) 、y座標を (180) にする
+表示する
+&lt;(y座標) &lt; [-170]&gt; まで繰り返す
+y座標を ((0) - (スピード)) ずつ変える
+もし &lt;((Rocketship v) までの距離) &lt; [100]&gt; なら
+[色 v] の効果を (100) にする
+でなければ
+[色 v] の効果を (0) にする
+end
+もし &lt;(Ball v) に触れた&gt; なら
+[たいりょく v] を (-1) ずつ変える
+[幽霊 v] の効果を (25) ずつ変える
+(0.1) 秒待つ
+end
+もし &lt;(たいりょく) &lt; [1]&gt; なら
+[スコア v] を (1) ずつ変える
+もし &lt;(スコア) = (もくひょう)&gt; なら
+[スピード v] を (1) ずつ変える
+[もくひょう v] を (10) ずつ変える
+end
+このクローンを削除する
+end
+もし &lt;(Rocketship v) に触れた&gt; なら
+[ライフ v] を (-1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：がめん</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+コスチュームを (タイトル v) にする
+表示する
+[最前面 v] へ移動する
+&lt;(スペース v) キーが押された&gt; まで待つ
+隠す
+(スタート v) を送る</pre><pre class="blocks">(ゲームオーバー v) を受け取ったとき
+コスチュームを (ゲームオーバー v) にする
+表示する
+[最前面 v] へ移動する
+[すべてを止める v]</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit10_クローン/teacher/先生用_ユニット10.html">◀ 先生用 ユニット10 クローン</a><a class="next" href="../../unit12_ぼうけんランナー/teacher/先生用_ユニット12.html">先生用 ユニット12 ぼうけんランナー ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>3-5 光るボタン</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"3-5 光るボタン　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="" data-scale="0.85"><nav class="nav"><a class="prev" href="../../unit03_もし/student/3-4_迷路②.html">◀ 3-4 迷路②</a><a class="next" href="../../unit03_もし/student/3-6_昼と夜.html">3-6 昼と夜 ▶</a></nav><div class="page"><div class="top"><div class="num">3-5</div><h1><ruby>光<rt>ひか</rt></ruby>るボタン</h1></div><section class="make"><img src="../images/3-5_kansei.png" alt="完成画面"><div><h2><ruby>作<rt>つく</rt></ruby>るもの</h2><p>マウスをボタンに<ruby>乗<rt>の</rt></ruby>せると、ボタンが<ruby>明<rt>あか</rt></ruby>るく<ruby>大<rt>おお</rt></ruby>きくなるよ。はなすと<ruby>元<rt>もと</rt></ruby>にもどるよ。</p><h3><ruby>使<rt>つか</rt></ruby>うスプライト</h3><p>・<b>ボタン</b>：「スプライトを<ruby>選<rt>えら</rt></ruby>ぶ」から<ruby>選<rt>えら</rt></ruby>ぼう（<ruby>例<rt>れい</rt></ruby>：Button2）。ネコは<ruby>消<rt>け</rt></ruby>しておこう。</p></div></section><section class="step"><div class="sh"><span class="badge intro">はじめに</span><span class="stitle">「でなければ」ってなに？</span></div><div class="intro-img c"><img src="../images/3-5_intro.png"><ul><li>「もし〜なら、でなければ」は、<ruby>答<rt>こた</rt></ruby>えが「はい」なら<ruby>上<rt>うえ</rt></ruby>のブロック、「いいえ」なら<ruby>下<rt>した</rt></ruby>のブロックを<ruby>動<rt>うご</rt></ruby>かすよ。</li><li><ruby>必<rt>かなら</rt></ruby>ずどちらか<ruby>片方<rt>かたほう</rt></ruby>が<ruby>動<rt>うご</rt></ruby>くので、「<ruby>元<rt>もと</rt></ruby>にもどす」ときに<ruby>便利<rt>べんり</rt></ruby>だよ。</li></ul></div></section><section class="step"><div class="sh"><span class="badge">ステップ1</span><span class="stitle"><ruby>触<rt>ふ</rt></ruby>れたら<ruby>明<rt>あか</rt></ruby>るくしよう</span></div><div class="sg"><div class="sl"><p>ボタンのスプライトを<ruby>出<rt>だ</rt></ruby>して、ネコは<ruby>消<rt>け</rt></ruby>そう。「<ruby>明<rt>あか</rt></ruby>るさの<ruby>効果<rt>こうか</rt></ruby>を40にする」は「<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>」の<ruby>仲間<rt>なかま</rt></ruby>。▼で「<ruby>明<rt>あか</rt></ruby>るさ」を<ruby>選<rt>えら</rt></ruby>ぶよ。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span><span class="chip" style="background:#5CB1D6"><ruby>調べる<rt>しらべる</rt></ruby></span><span class="chip" style="background:#9966FF"><ruby>見た目<rt>みため</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;(マウスのポインター v) に触れた&gt; なら
+[明るさ v] の効果を (40) にする
+end
+end</pre></div></div><div class="sr"><img src="../images/3-5_step1.png" alt=""></div></div><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：マウスを<ruby>乗<rt>の</rt></ruby>せると<ruby>明<rt>あか</rt></ruby>るくなればOK（はなしても<ruby>明<rt>あか</rt></ruby>るいまま）</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ2</span><span class="stitle">はなしたら<ruby>元<rt>もと</rt></ruby>にもどそう</span></div><div class="sg"><div class="sl"><p>「もし〜なら」を「もし〜なら、でなければ」に<ruby>取<rt>と</rt></ruby>りかえよう。「でなければ」の<ruby>中<rt>なか</rt></ruby>は、<ruby>触<rt>ふ</rt></ruby>れていないときに<ruby>動<rt>うご</rt></ruby>くよ。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span><span class="chip" style="background:#5CB1D6"><ruby>調べる<rt>しらべる</rt></ruby></span><span class="chip" style="background:#9966FF"><ruby>見た目<rt>みため</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;(マウスのポインター v) に触れた&gt; なら
+[明るさ v] の効果を (40) にする
+でなければ
+[明るさ v] の効果を (0) にする
+end
+end</pre></div></div><div class="sr"><img src="../images/3-5_step2.png" alt=""></div></div><ul class="tips"><li>「もし〜なら、でなければ」は、<ruby>六角形<rt>ろっかくけい</rt></ruby>が「<ruby>本当<rt>ほんとう</rt></ruby>」なら<ruby>上<rt>うえ</rt></ruby>、「ちがう」なら<ruby>下<rt>した</rt></ruby>のブロックを<ruby>動<rt>うご</rt></ruby>かすよ。</li></ul><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：マウスをはなすと、<ruby>元<rt>もと</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさにもどればOK</div></div></section><section class="step"><div class="sh"><span class="badge">ステップ3</span><span class="stitle"><ruby>大<rt>おお</rt></ruby>きさも<ruby>変<rt>か</rt></ruby>えよう</span></div><div class="sg"><div class="sl"><p><ruby>上<rt>うえ</rt></ruby>と<ruby>下<rt>した</rt></ruby>に、<ruby>大<rt>おお</rt></ruby>きさのブロックを<ruby>入<rt>い</rt></ruby>れよう。</p><div class="chips"><ruby>使<rt>つか</rt></ruby>うブロックの<ruby>仲間<rt>なかま</rt></ruby>：<span class="chip" style="background:#FFBF00">イベント</span><span class="chip" style="background:#FFAB19"><ruby>制御<rt>せいぎょ</rt></ruby></span><span class="chip" style="background:#5CB1D6"><ruby>調べる<rt>しらべる</rt></ruby></span><span class="chip" style="background:#9966FF"><ruby>見た目<rt>みため</rt></ruby></span></div><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+ずっと
+もし &lt;(マウスのポインター v) に触れた&gt; なら
+[明るさ v] の効果を (40) にする
+大きさを (120) %にする
+でなければ
+[明るさ v] の効果を (0) にする
+大きさを (100) %にする
+end
+end</pre></div></div><div class="sr"><img src="../images/3-5_step3.png" alt=""></div></div><div class="check"><div><ruby>試<rt>ため</rt></ruby>してみよう：<ruby>乗<rt>の</rt></ruby>せると<ruby>大<rt>おお</rt></ruby>きく<ruby>明<rt>あか</rt></ruby>るく、はなすと<ruby>元<rt>もと</rt></ruby>にもどればOK</div></div></section></div><nav class="nav"><a class="prev" href="../../unit03_もし/student/3-4_迷路②.html">◀ 3-4 迷路②</a><a class="next" href="../../unit03_もし/student/3-6_昼と夜.html">3-6 昼と夜 ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット12 ぼうけんランナー</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット12 ぼうけんランナー　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit11_シューティング/teacher/先生用_ユニット11.html">◀ 先生用 ユニット11 よけよけシューティング</a><a class="next" href="../../unit13_リズムゲーム/teacher/先生用_ユニット13.html">先生用 ユニット13 リズムゲーム ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット12 ぼうけんランナー　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>12-1　主人公とジャンプ</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+ずっと
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div></section><section class="tw"><h2>12-2　動く地面</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+ずっと
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を (-5) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div></section><section class="tw"><h2>12-3　障害物</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+ずっと
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+もし &lt;(Rocks v) に触れた&gt; なら
+[すべてを止める v]
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を (-5) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+(自分自身 v) のクローンを作る
+((1) から (3) までの乱数) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-5) ずつ変える
+end
+このクローンを削除する</pre></div></div></section><section class="tw"><h2>12-4　コインとスコア</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+ずっと
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+もし &lt;(Rocks v) に触れた&gt; なら
+[すべてを止める v]
+end
+end</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を (-5) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+(自分自身 v) のクローンを作る
+((1) から (3) までの乱数) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-5) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：コイン（Crystal）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+((1) から (3) までの乱数) 秒待つ
+(自分自身 v) のクローンを作る
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を ((-40) から (60) までの乱数) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-5) ずつ変える
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[スコア v] を [0] にする</pre></div></div></section><section class="tw"><h2>12-5　ライフと無敵時間</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+[ライフ v] を [3] にする
+[むてき v] を [0] にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+もし &lt;&lt;(Rocks v) に触れた&gt; かつ &lt;&lt;(むてき) = [1]&gt; ではない&gt;&gt; なら
+[ライフ v] を (-1) ずつ変える
+[むてき v] を [1] にする
+(やられた v) を送る
+end
+end
+[ゲームオーバー] と (2) 秒言う
+[すべてを止める v]</pre><pre class="blocks">(やられた v) を受け取ったとき
+(5) 回繰り返す
+[幽霊 v] の効果を (70) にする
+(0.15) 秒待つ
+[幽霊 v] の効果を (0) にする
+(0.15) 秒待つ
+end
+[むてき v] を [0] にする</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を (-5) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+(自分自身 v) のクローンを作る
+((1) から (3) までの乱数) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-5) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：コイン（Crystal）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+((1) から (3) までの乱数) 秒待つ
+(自分自身 v) のクローンを作る
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を ((-40) から (60) までの乱数) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-5) ずつ変える
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[スコア v] を [0] にする</pre></div></div></section><section class="tw"><h2>12-6　ステージ2</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+[ライフ v] を [3] にする
+[むてき v] を [0] にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+もし &lt;&lt;(Rocks v) に触れた&gt; かつ &lt;&lt;(むてき) = [1]&gt; ではない&gt;&gt; なら
+[ライフ v] を (-1) ずつ変える
+[むてき v] を [1] にする
+(やられた v) を送る
+end
+end
+[ゲームオーバー] と (2) 秒言う
+[すべてを止める v]</pre><pre class="blocks">(やられた v) を受け取ったとき
+(5) 回繰り返す
+[幽霊 v] の効果を (70) にする
+(0.15) 秒待つ
+[幽霊 v] の効果を (0) にする
+(0.15) 秒待つ
+end
+[むてき v] を [0] にする</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を ((0) - (スピード)) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+(自分自身 v) のクローンを作る
+((1) から (3) までの乱数) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を ((0) - (スピード)) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：コイン（Crystal）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+((1) から (3) までの乱数) 秒待つ
+(自分自身 v) のクローンを作る
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を ((-40) から (60) までの乱数) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を ((0) - (スピード)) ずつ変える
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[スコア v] を [0] にする
+[スピード v] を [5] にする
+背景を (Blue Sky v) にする
+&lt;(スコア) &gt; [9]&gt; まで待つ
+背景を (Desert v) にする
+[スピード v] を [8] にする</pre></div></div></section><section class="tw"><h2>12-7　ボス</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+[ライフ v] を [3] にする
+[むてき v] を [0] にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+もし &lt;&lt;&lt;(Rocks v) に触れた&gt; または &lt;(Sun v) に触れた&gt;&gt; かつ &lt;&lt;(むてき) = [1]&gt; ではない&gt;&gt; なら
+[ライフ v] を (-1) ずつ変える
+[むてき v] を [1] にする
+(やられた v) を送る
+end
+end
+[ゲームオーバー] と (2) 秒言う
+[すべてを止める v]</pre><pre class="blocks">(やられた v) を受け取ったとき
+(5) 回繰り返す
+[幽霊 v] の効果を (70) にする
+(0.15) 秒待つ
+[幽霊 v] の効果を (0) にする
+(0.15) 秒待つ
+end
+[むてき v] を [0] にする</pre><pre class="blocks">(クリア v) を受け取ったとき
+[クリア！] と (2) 秒言う
+[すべてを止める v]</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を ((0) - (スピード)) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+(自分自身 v) のクローンを作る
+((1) から (3) までの乱数) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を ((0) - (スピード)) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：コイン（Crystal）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">@greenFlag が押されたとき
+ずっと
+((1) から (3) までの乱数) 秒待つ
+(自分自身 v) のクローンを作る
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を ((-40) から (60) までの乱数) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を ((0) - (スピード)) ずつ変える
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：ボス（Dinosaur1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(ボス v) を受け取ったとき
+[ボスのたいりょく v] を [3] にする
+画像効果をなくす
+x座標を (230) 、y座標を (-72) にする
+表示する
+&lt;(ボスのたいりょく) &lt; [1]&gt; まで繰り返す
+x座標を (-3) ずつ変える
+もし &lt;(x座標) &lt; [-230]&gt; なら
+x座標を (230) にする
+end
+もし &lt;&lt;(スプライト1 v) に触れた&gt; かつ &lt;(はやさ) &lt; [0]&gt;&gt; なら
+[ボスのたいりょく v] を (-1) ずつ変える
+[はやさ v] を [12] にする
+[幽霊 v] の効果を (30) ずつ変える
+(0.3) 秒待つ
+end
+end
+隠す
+(クリア v) を送る</pre></div></div><div class="sp"><h3>スプライト：火の玉（Sun）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(ボス v) を受け取ったとき
+(2) 秒待つ
+&lt;(ボスのたいりょく) &lt; [1]&gt; まで繰り返す
+(自分自身 v) のクローンを作る
+(2) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+(Dinosaur1 v) へ行く
+y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-6) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[スコア v] を [0] にする
+[スピード v] を [5] にする
+背景を (Blue Sky v) にする
+&lt;(スコア) &gt; [9]&gt; まで待つ
+背景を (Desert v) にする
+[スピード v] を [8] にする
+&lt;(スコア) &gt; [19]&gt; まで待つ
+(ボス v) を送る</pre></div></div></section><section class="tw"><h2>12-8　まとめ：タイトルとクリア画面</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+x座標を (-150) 、y座標を (-90) にする
+[はやさ v] を [0] にする
+[ライフ v] を [3] にする
+[むてき v] を [0] にする
+&lt;(ライフ) &lt; [1]&gt; まで繰り返す
+y座標を (はやさ) ずつ変える
+[はやさ v] を (-1) ずつ変える
+もし &lt;(y座標) &lt; [-90]&gt; なら
+y座標を (-90) にする
+[はやさ v] を [0] にする
+end
+もし &lt;&lt;(スペース v) キーが押された&gt; かつ &lt;(y座標) = [-90]&gt;&gt; なら
+ジャンプ :: custom
+end
+もし &lt;&lt;&lt;(Rocks v) に触れた&gt; または &lt;(Sun v) に触れた&gt;&gt; かつ &lt;&lt;(むてき) = [1]&gt; ではない&gt;&gt; なら
+[ライフ v] を (-1) ずつ変える
+[むてき v] を [1] にする
+(やられた v) を送る
+end
+end
+(ゲームオーバー v) を送る</pre><pre class="blocks">(やられた v) を受け取ったとき
+(5) 回繰り返す
+[幽霊 v] の効果を (70) にする
+(0.15) 秒待つ
+[幽霊 v] の効果を (0) にする
+(0.15) 秒待つ
+end
+[むてき v] を [0] にする</pre><pre class="blocks">(スタート v) を受け取ったとき
+ずっと
+次のコスチュームにする
+(0.15) 秒待つ
+end</pre><pre class="blocks">定義 ジャンプ
+[はやさ v] を [15] にする</pre></div></div><div class="sp"><h3>スプライト：地面</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+[最背面 v] へ移動する
+x座標を (240) 、y座標を (-150) にする
+ずっと
+x座標を ((0) - (スピード)) ずつ変える
+もし &lt;(x座標) &lt; [-240]&gt; なら
+x座標を (480) ずつ変える
+end
+end</pre></div></div><div class="sp"><h3>スプライト：岩（Rocks）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(スタート v) を受け取ったとき
+ずっと
+(自分自身 v) のクローンを作る
+((1) から (3) までの乱数) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を ((0) - (スピード)) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：コイン（Crystal）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(スタート v) を受け取ったとき
+ずっと
+((1) から (3) までの乱数) 秒待つ
+(自分自身 v) のクローンを作る
+end</pre><pre class="blocks">クローンされたとき
+x座標を (240) 、y座標を ((-40) から (60) までの乱数) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を ((0) - (スピード)) ずつ変える
+もし &lt;(スプライト1 v) に触れた&gt; なら
+[スコア v] を (1) ずつ変える
+このクローンを削除する
+end
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：ボス（Dinosaur1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(ボス v) を受け取ったとき
+[ボスのたいりょく v] を [3] にする
+画像効果をなくす
+x座標を (230) 、y座標を (-72) にする
+表示する
+&lt;(ボスのたいりょく) &lt; [1]&gt; まで繰り返す
+x座標を (-3) ずつ変える
+もし &lt;(x座標) &lt; [-230]&gt; なら
+x座標を (230) にする
+end
+もし &lt;&lt;(スプライト1 v) に触れた&gt; かつ &lt;(はやさ) &lt; [0]&gt;&gt; なら
+[ボスのたいりょく v] を (-1) ずつ変える
+[はやさ v] を [12] にする
+[幽霊 v] の効果を (30) ずつ変える
+(0.3) 秒待つ
+end
+end
+隠す
+(クリア v) を送る</pre></div></div><div class="sp"><h3>スプライト：火の玉（Sun）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+隠す</pre><pre class="blocks">(ボス v) を受け取ったとき
+(2) 秒待つ
+&lt;(ボスのたいりょく) &lt; [1]&gt; まで繰り返す
+(自分自身 v) のクローンを作る
+(2) 秒待つ
+end</pre><pre class="blocks">クローンされたとき
+(Dinosaur1 v) へ行く
+y座標を (-100) にする
+表示する
+&lt;(x座標) &lt; [-230]&gt; まで繰り返す
+x座標を (-6) ずつ変える
+end
+このクローンを削除する</pre></div></div><div class="sp"><h3>スプライト：がめん</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+変数 [クリアタイム v] を隠す
+コスチュームを (タイトル v) にする
+表示する
+[最前面 v] へ移動する
+&lt;(スペース v) キーが押された&gt; まで待つ
+隠す
+タイマーをリセット
+(スタート v) を送る</pre><pre class="blocks">(ゲームオーバー v) を受け取ったとき
+コスチュームを (ゲームオーバー v) にする
+表示する
+[最前面 v] へ移動する
+[すべてを止める v]</pre><pre class="blocks">(クリア v) を受け取ったとき
+[クリアタイム v] を ((タイマー) を四捨五入) にする
+変数 [クリアタイム v] を表示する
+コスチュームを (クリア v) にする
+表示する
+[最前面 v] へ移動する
+[すべてを止める v]</pre></div></div><div class="sp"><h3>ステージ</h3><div class="blk"><pre class="blocks">(スタート v) を受け取ったとき
+[スコア v] を [0] にする
+[スピード v] を [5] にする
+背景を (Blue Sky v) にする
+&lt;(スコア) &gt; [9]&gt; まで待つ
+背景を (Desert v) にする
+[スピード v] を [8] にする
+&lt;(スコア) &gt; [19]&gt; まで待つ
+(ボス v) を送る</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit11_シューティング/teacher/先生用_ユニット11.html">◀ 先生用 ユニット11 よけよけシューティング</a><a class="next" href="../../unit13_リズムゲーム/teacher/先生用_ユニット13.html">先生用 ユニット13 リズムゲーム ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>

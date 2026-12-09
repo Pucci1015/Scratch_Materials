@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>先生用 ユニット7 リスト</title>
+<link rel="stylesheet" href="../../common/style.css">
+<style>@page{@bottom-center{content:"先生用 ユニット7 リスト　　" counter(page) " / " counter(pages) " ページ";font-family:'BIZ UDPGothic L',sans-serif;font-size:9pt;color:#555}}</style>
+<script src="../../common/scratchblocks.min.js"></script><script src="../../common/translations-all.js"></script>
+</head><body class="t" data-scale="0.7"><nav class="nav"><a class="prev" href="../../unit06_けいさん/teacher/先生用_ユニット6.html">◀ 先生用 ユニット6 けいさん</a><a class="next" href="../../unit08_ろんり/teacher/先生用_ユニット8.html">先生用 ユニット8 くらべる・ろんり ▶</a></nav><div class="page"><div class="top"><div class="num">先生用</div><h1>ユニット7 リスト　完成プログラム</h1></div><p style="font-size:13px">各作品の完成プログラムです。スプライトは役割名で書いています。生徒が別のスプライトを選んでいても、プログラムは同じです。</p><div class="cols"><section class="tw"><h2>7-1　おみくじ</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[おみくじ v] のすべてを削除する
+[だいきち] を [おみくじ v] に追加する
+[ちゅうきち] を [おみくじ v] に追加する
+[しょうきち] を [おみくじ v] に追加する
+[きち] を [おみくじ v] に追加する
+[きょう] を [おみくじ v] に追加する</pre><pre class="blocks">このスプライトが押されたとき
+((おみくじ v) の ((1) から ((おみくじ v) の長さ) までの乱数) 番目) と (2) 秒言う</pre></div></div></section><section class="tw"><h2>7-2　動物図鑑</h2><div class="sp"><h3>スプライト：動物（Dog2）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[ずかん v] のすべてを削除する
+[いぬ] を [ずかん v] に追加する
+[ねこ] を [ずかん v] に追加する
+[ライオン] を [ずかん v] に追加する
+[サル] を [ずかん v] に追加する
+[なんばんめ v] を [1] にする
+(ひょうじ v) を送る</pre><pre class="blocks">(ひょうじ v) を受け取ったとき
+コスチュームを (なんばんめ) にする
+((ずかん v) の (なんばんめ) 番目) と言う</pre></div></div><div class="sp"><h3>スプライト：矢印（Arrow1）</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[なんばんめ v] を (1) ずつ変える
+もし &lt;(なんばんめ) &gt; ((ずかん v) の長さ)&gt; なら
+[なんばんめ v] を [1] にする
+end
+(ひょうじ v) を送る</pre></div></div></section><section class="tw"><h2>7-3　順番決めルーレット</h2><div class="sp"><h3>スプライト：ネコ（スプライト1）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[なまえ v] のすべてを削除する
+[あおい] を [なまえ v] に追加する
+[はると] を [なまえ v] に追加する
+[ゆい] を [なまえ v] に追加する
+[そうた] を [なまえ v] に追加する</pre><pre class="blocks">このスプライトが押されたとき
+もし &lt;((なまえ v) の長さ) = [0]&gt; なら
+[おわり！] と (2) 秒言う
+でなければ
+[ばん v] を ((1) から ((なまえ v) の長さ) までの乱数) にする
+(((なまえ v) の (ばん) 番目) と [さん！]) と (1) 秒言う
+[なまえ v] の (ばん) 番目を削除する
+end</pre></div></div></section><section class="tw"><h2>7-4　まとめ：ガチャマシン</h2><div class="sp"><h3>スプライト：ガチャ（Gift）</h3><div class="blk"><pre class="blocks">このスプライトが押されたとき
+[ばん v] を ((1) から ((けいひん v) の長さ) までの乱数) にする
+[でたもの v] を ((けいひん v) の (ばん) 番目) にする
+(でた v) を送る</pre></div></div><div class="sp"><h3>スプライト：景品（Star）</h3><div class="blk"><pre class="blocks">@greenFlag が押されたとき
+[けいひん v] のすべてを削除する
+[もちもの v] のすべてを削除する
+[ほし] を [けいひん v] に追加する
+[ハート] を [けいひん v] に追加する
+[ケーキ] を [けいひん v] に追加する
+[ドーナツ] を [けいひん v] に追加する
+隠す</pre><pre class="blocks">(でた v) を受け取ったとき
+コスチュームを (ばん) にする
+表示する
+((でたもの) と [が でた！]) と (1) 秒言う
+もし &lt;(もちもの v) に (でたもの) が含まれる :: list&gt; なら
+[もう もってる…] と (1) 秒言う
+でなければ
+(でたもの) を [もちもの v] に追加する
+end
+もし &lt;((もちもの v) の長さ) = ((けいひん v) の長さ)&gt; なら
+[コンプリート！] と (3) 秒言う
+end</pre></div></div></section></div></div><nav class="nav"><a class="prev" href="../../unit06_けいさん/teacher/先生用_ユニット6.html">◀ 先生用 ユニット6 けいさん</a><a class="next" href="../../unit08_ろんり/teacher/先生用_ユニット8.html">先生用 ユニット8 くらべる・ろんり ▶</a></nav>
+<script src="../../common/render.js"></script></body></html>
